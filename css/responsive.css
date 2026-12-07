@@ -1,0 +1,329 @@
+/* Tablet Layout */
+
+@media (max-width: 1000px) {
+
+    .header-note {
+        display: none;
+    }
+
+    .hero {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .hero-image {
+        min-height: 480px;
+    }
+
+    .hero-copy {
+        padding-top: 45px;
+    }
+
+    h1 {
+        font-size: clamp(52px, 9vw, 100px);
+    }
+
+    .section {
+        padding: 75px 5vw;
+    }
+
+    .tech-grid {
+        gap: 10px;
+    }
+
+    .tile {
+        padding: 18px;
+    }
+
+    .resource {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+}
+
+
+/* Mobile Layout */
+
+@media (max-width: 700px) {
+
+    header {
+        height: 64px;
+    }
+
+    .menu {
+        display: block;
+        background: transparent;
+        border: 1px solid var(--line);
+        border-radius: 5px;
+        padding: 8px 12px;
+    }
+
+    nav {
+        flex-wrap: wrap;
+        gap: 12px;
+    }
+
+    body.js nav {
+        display: none;
+        position: absolute;
+        top: 64px;
+        left: 0;
+        right: 0;
+        background: var(--bg);
+        padding: 22px 5vw;
+        border-bottom: 1px solid var(--line);
+    }
+
+    body.js nav.open {
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    body:not(.js) .menu {
+        display: none;
+    }
+
+    body:not(.js) header {
+        height: auto;
+        min-height: 64px;
+        flex-wrap: wrap;
+    }
+
+    .hero {
+        grid-template-columns: 1fr;
+        padding: 12px 4vw;
+        gap: 12px;
+    }
+
+    .hero-copy {
+        padding: 30px 2vw 20px;
+        order: 1;
+    }
+
+    .hero-image {
+        min-height: 0;
+        aspect-ratio: 4 / 4.4;
+        order: 0;
+    }
+
+    .hero-image img {
+        object-position: center 38%;
+    }
+
+    h1 {
+        font-size: clamp(56px, 13vw, 100px);
+        margin: 20px 0;
+    }
+
+    .hero-meta {
+        position: static;
+        margin-top: 26px;
+        font-size: 10px;
+    }
+
+    .actions {
+        gap: 8px;
+    }
+
+    .button {
+        padding: 12px 14px;
+        gap: 12px;
+    }
+
+    .about,
+    .tech-grid,
+    .links {
+        grid-template-columns: 1fr;
+    }
+
+    .about {
+        gap: 30px;
+    }
+
+    .about-image {
+        max-height: 500px;
+    }
+
+    .section {
+        padding: 65px 6vw;
+    }
+
+    .strip {
+        font-size: 9px;
+        gap: 10px;
+    }
+
+    .strip span:nth-child(4) {
+        display: none;
+    }
+
+    .links a {
+        font-size: 24px;
+    }
+
+    .email > div {
+        flex-basis: 100%;
+    }
+
+    footer .mono {
+        font-size: 9px;
+    }
+
+}
+
+
+/* Social Media Cards */
+
+.links.social-grid {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 12px;
+}
+
+.links.social-grid .social-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    min-height: 112px;
+    padding: 18px 8px;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: .02em;
+    text-align: center;
+
+    transition:
+        background .3s,
+        border-color .3s,
+        color .3s,
+        transform .3s;
+}
+
+.social-card svg {
+    width: 30px;
+    height: 30px;
+    flex: none;
+    transition: transform .3s;
+}
+
+.links.social-grid .social-card:hover,
+.links.social-grid .social-card:focus-visible {
+    color: #c9ef82;
+    border-color: #c9ef82;
+    transform: translateY(-3px);
+}
+
+.social-card:hover svg {
+    transform: scale(1.08);
+}
+
+
+/* Mobile Social Media Cards */
+
+@media (max-width: 600px) {
+
+    .links.social-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 8px;
+    }
+
+    .links.social-grid .social-card {
+        min-height: 92px;
+        font-size: 11px;
+    }
+
+    .social-card svg {
+        width: 26px;
+        height: 26px;
+    }
+
+}
+
+
+/* Reduced Motion for Social Cards */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .links.social-grid .social-card,
+    .social-card svg {
+        transition: none !important;
+        transform: none !important;
+    }
+
+}
+
+
+/* About Section Portraits */
+
+.about-portraits {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    align-items: start;
+}
+
+.about-portraits figure {
+    margin: 0;
+    overflow: hidden;
+    border-radius: 8px;
+    aspect-ratio: 9 / 14;
+    background: var(--bg);
+}
+
+.about-portraits figure:nth-child(2) {
+    margin-top: 36px;
+}
+
+.about-portraits img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+
+    transition:
+        transform .65s cubic-bezier(.2, .7, .2, 1);
+}
+
+.about-portraits figure:hover img {
+    transform: scale(1.035);
+}
+
+.portrait-caption {
+    grid-column: 1 / -1;
+    color: var(--muted);
+    margin: 0;
+    text-align: right;
+    font-size: 10px;
+}
+
+
+/* Mobile Portrait Layout */
+
+@media (max-width: 700px) {
+
+    .about-portraits {
+        gap: 10px;
+    }
+
+    .about-portraits figure:nth-child(2) {
+        margin-top: 22px;
+    }
+
+}
+
+
+/* Reduced Motion for Portraits */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .about-portraits img {
+        transition: none;
+        transform: none !important;
+    }
+
+}

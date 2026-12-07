@@ -1,0 +1,120 @@
+/* Text Entrance Animation */
+
+@keyframes rise {
+
+    from {
+        opacity: 0;
+        transform: translate3d(0, 18px, 0);
+    }
+
+    to {
+        opacity: 1;
+        transform: translate3d(0, 0, 0);
+    }
+
+}
+
+
+/* Cinematic Image Entrance */
+
+@keyframes photoIn {
+
+    from {
+        opacity: 0;
+        transform: scale(1.045);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+
+}
+
+
+/* Hero Content Animation */
+
+.hero-copy > * {
+    animation: rise .85s var(--ease) both;
+}
+
+.hero-copy h1 {
+    animation-delay: .06s;
+}
+
+.hero-copy .tagline {
+    animation-delay: .12s;
+}
+
+.hero-copy .intro {
+    animation-delay: .18s;
+}
+
+.hero-copy .actions {
+    animation-delay: .24s;
+}
+
+
+/* Hero Image Animation */
+
+.hero-image img {
+    animation: photoIn 1.15s var(--ease) both;
+}
+
+.hero-image img,
+.about-image img {
+    transition: scale .9s var(--ease);
+}
+
+.hero-image:hover img,
+.about-image:hover img {
+    scale: 1.035;
+}
+
+
+/* Scroll Reveal Animation */
+
+.reveal {
+    transition:
+        opacity .7s var(--ease),
+        translate .7s var(--ease),
+        transform .35s var(--ease),
+        border-color .35s,
+        background .35s;
+}
+
+.reveal.pending {
+    opacity: 0;
+    translate: 0 18px;
+}
+
+
+/* Staggered Technology Card Animation */
+
+.tile:nth-child(3n + 2) {
+    transition-delay: .045s;
+}
+
+.tile:nth-child(3n) {
+    transition-delay: .09s;
+}
+
+
+/* Accessibility - Reduced Motion */
+
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        animation: none !important;
+        transition: none !important;
+        scroll-behavior: auto !important;
+    }
+
+    .reveal.pending {
+        opacity: 1;
+        translate: none;
+    }
+
+}
