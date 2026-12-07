@@ -1,8 +1,6 @@
 # Rahul Rajeev — Beyond a portfolio.
 A personal identity landing page connecting technology interests, personal branding and professional profiles. Built with HTML, CSS and vanilla JavaScript.
 
-https://rahullrajeev.github.io/beyond-portfolio/
-
 ## Structure
 - index.html — content, navigation and profile links
 - css/style.css — design system and layout
