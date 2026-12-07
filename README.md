@@ -1,8 +1,7 @@
 # Rahul Rajeev — Beyond a portfolio.
 A personal identity landing page connecting technology interests, personal branding and professional profiles. Built with HTML, CSS and vanilla JavaScript.
 
-## Run locally
-Extract the ZIP and open index.html, or use VS Code Live Server. No installation or build step is required.
+https://rahullrajeev.github.io/beyond-portfolio/
 
 ## Structure
 - index.html — content, navigation and profile links
